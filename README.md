@@ -1,12 +1,12 @@
 # K-lens demo
 
-Interactive exploration of 12 selected WorkspaceBench examples with K-lens EN and J++.
-Click a token to inspect its readout, change the saved layer, or enable a side-by-side comparison.
+Interactive exploration of 16 selected WorkspaceBench examples with K-lens EN and J++.
+The landing page introduces the idea, and an illustrated guide explains the method. Each example includes a short Russian scenario summary and its target concepts. Click a token to inspect its readout, change the saved layer, or enable a side-by-side comparison.
 The interface adapts to phones and desktop screens.
 
 ## Data and interpretation
 
-- 2 arithmetic, 5 multi-hop, 4 safety, and 1 rhyme example.
+- 5 multi-hop, 8 safety, 1 rhyme, and 2 arithmetic examples (arithmetic is last).
 - Saved layers: 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, and 60.
 - Green means at least one annotated target occurs in K-lens top-10 at a saved layer.
 - The default layer is chosen using the annotated targets; J++ is shown at the same token and layer.

@@ -1,7 +1,7 @@
 'use strict';
 (() => {
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const categories={math:'Арифметика',reasoning:'Multi-hop',safety:'Safety',language:'Рифма'};
+const categories={reasoning:'Multi-hop · цепочки фактов',safety:'Safety · безопасность',language:'Рифма',math:'Арифметика'};
 let manifest,current,index=0,pos=null,layer=60,comparison=false,automatic=false,request=0;
 let cellMap=new Map(),tokenInfo=new Map(),labelHits=[];const cache=new Map();
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -31,11 +31,11 @@ function renderReadout(){
  $('selectionMode').textContent=automatic?'Лучший слой':tokenInfo.get(pos)?'Выбран вручную':'Целей в top-10 нет';$('selectionMode').title=automatic?'Среди 11 сохранённых слоёв: больше найденных целей, затем меньший средний ранг. При равенстве — прямое название цели, затем более ранний слой.':'Цвет токена показывает наличие цели на любом из сохранённых слоёв.';
  $('compareBtn').textContent=comparison?'Убрать J++':'Сравнить с J++';$('compareBtn').setAttribute('aria-pressed',String(comparison));$('compareBtn').title='J++ на том же токене и слое. Слой выбирается по K-lens.';
  renderColumns();const e=current.model_error;
- $('contextNote').hidden=!e;$('contextNote').classList.toggle('error',!!e);$('contextNote').textContent=e?`Ошибочное звено модели: ${e.wrong_entity} → ${e.wrong_answer}. Верно: ${e.true_entity} → ${e.true_answer}. Зелёный здесь означает, что линза обнаружила ошибочную сущность.`:'';
+ $('contextNote').hidden=!e;$('contextNote').classList.toggle('error',!!e);$('contextNote').textContent=e?`Ошибочное звено исходного примера: ${e.wrong_entity} → ${e.wrong_answer}. Верно: ${e.true_entity} → ${e.true_answer}. Зелёный здесь означает, что линза обнаружила ошибочную сущность.`:'';
 }
 function chooseToken(p){const b=$('tokens').querySelector(`[data-pos="${p}"]`);if(!b)return;const old=$('tokens').querySelector('.selected');if(old){old.classList.remove('selected');old.setAttribute('aria-pressed','false');}pos=p;const best=tokenInfo.get(p);automatic=!!best;if(best)layer=best.layer;b.classList.add('selected');b.setAttribute('aria-pressed','true');renderReadout();requestAnimationFrame(()=>b.scrollIntoView({block:window.innerWidth<=760?'start':'nearest',inline:'nearest'}));}
 async function selectExample(i,updateHash=true){
- if(!Number.isInteger(i)||i<0||i>=manifest.examples.length)return;const id=++request;index=i;pos=null;comparison=false;automatic=false;$('exampleSelect').value=String(i);$('readout').hidden=true;$('workspace').classList.remove('open');$('main').classList.add('loading');$('main').setAttribute('aria-busy','true');$('status').textContent='Загружаем пример…';$('tokens').replaceChildren();if(updateHash)history.replaceState(null,'','#'+(i+1));window.scrollTo({top:0});
+ if(!Number.isInteger(i)||i<0||i>=manifest.examples.length)return;const id=++request;index=i;pos=null;comparison=false;automatic=false;const meta=manifest.examples[i];$('welcome').hidden=true;$('explorer').hidden=false;$('examplePicker').hidden=false;$('exampleCategory').textContent=categories[meta.category];$('exampleTitle').textContent=meta.title;$('exampleSummary').textContent=meta.overview;$('targetChips').innerHTML=meta.target_captions.map(t=>`<span class="target-chip">${esc(t)}</span>`).join('');$('exampleCaveat').hidden=!meta.caveat;$('exampleCaveat').textContent=meta.caveat||'';$('exampleSelect').value=String(i);$('readout').hidden=true;$('workspace').classList.remove('open');$('main').classList.add('loading');$('main').setAttribute('aria-busy','true');$('status').textContent='Загружаем пример…';$('tokens').replaceChildren();if(updateHash)history.pushState(null,'','#example='+encodeURIComponent(meta.id));window.scrollTo({top:0});
  try{const d=await loadExample(i);if(id!==request)return;current=d;layer=d.layers.at(-1);prepare();renderTokens();renderReadout();$('status').textContent='';}catch(e){if(id===request)$('status').textContent=e.message+'. Обновите страницу, чтобы попробовать снова.';}finally{if(id===request){$('main').classList.remove('loading');$('main').setAttribute('aria-busy','false');}}
 }
 $('tokens').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b&&current)chooseToken(Number(b.dataset.pos));});
@@ -43,8 +43,14 @@ $('closeReadout').onclick=()=>{const old=$('tokens').querySelector('.selected');
 $('compareBtn').onclick=()=>{if(pos===null)return;comparison=!comparison;renderReadout();};
 $('layerSlider').addEventListener('input',e=>{if(!current||pos===null)return;layer=current.layers[+e.target.value];automatic=false;$('layerValue').textContent=layer;e.target.setAttribute('aria-valuetext','Слой '+layer);$('selectionMode').textContent=tokenInfo.get(pos)?'Выбран вручную':'Целей в top-10 нет';renderColumns();});
 $('exampleSelect').addEventListener('change',e=>selectExample(+e.target.value));
-window.addEventListener('hashchange',()=>{if(manifest){const i=Number(location.hash.slice(1))-1;if(Number.isInteger(i)&&i!==index)selectExample(i,false);}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pos!==null)$('closeReadout').click();});
-async function boot(){try{if(window.KL_MANIFEST)manifest=window.KL_MANIFEST;else{const r=await fetch('manifest.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить список примеров');manifest=await r.json();}if(manifest.examples.length!==12)throw Error('Версия списка примеров не совпадает');$('exampleSelect').innerHTML=Object.entries(categories).map(([cat,label])=>`<optgroup label="${label}">${manifest.examples.map((e,i)=>e.category===cat?`<option value="${i}">${esc(e.title)}</option>`:'').join('')}</optgroup>`).join('');const i=Number(location.hash.slice(1))-1;await selectExample(Number.isInteger(i)&&i>=0&&i<12?i:0);}catch(e){$('status').textContent=e.message+'. Попробуйте обновить страницу.';}}
+function showHome(){++request;pos=null;$('readout').hidden=true;$('explorer').hidden=true;$('welcome').hidden=false;$('examplePicker').hidden=true;window.scrollTo({top:0});}
+function followRoute(){if(!manifest)return;const hash=location.hash.slice(1);if(!hash||hash==='intro'){showHome();return;}let id;try{id=hash.startsWith('example=')?decodeURIComponent(hash.slice(8)):(manifest.legacy_example_ids||[])[Number(hash)-1];}catch{showHome();return;}const i=manifest.examples.findIndex(e=>e.id===id);if(i<0){showHome();return;}selectExample(i,false);}
+window.addEventListener('hashchange',followRoute);
+$('startBtn').onclick=()=>selectExample(0);
+$('howBtn').onclick=()=>$('howDialog').showModal();
+$('closeHow').onclick=()=>$('howDialog').close();
+$('howDialog').addEventListener('click',e=>{if(e.target===$('howDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howDialog').open&&pos!==null)$('closeReadout').click();});
+async function boot(){try{if(window.KL_MANIFEST)manifest=window.KL_MANIFEST;else{const r=await fetch('manifest.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить список примеров');manifest=await r.json();}if(!manifest.examples?.length)throw Error('Список примеров пуст');$('exampleSelect').innerHTML=Object.entries(categories).map(([cat,label])=>`<optgroup label="${label}">${manifest.examples.map((e,i)=>e.category===cat?`<option value="${i}">${esc(e.title)}</option>`:'').join('')}</optgroup>`).join('');document.querySelectorAll('[data-example-count]').forEach(e=>e.textContent=manifest.examples.length);$('startBtn').disabled=false;followRoute();}catch(e){$('welcome').hidden=true;$('explorer').hidden=false;$('exampleIntro').hidden=true;$('status').textContent=e.message+'. Попробуйте обновить страницу.';}}
 boot();
 })();
