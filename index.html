@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="12 примеров WorkspaceBench: нажмите на токен и исследуйте прочтения K-lens EN. Сравнение с J++ на том же слое.">
+<title>K-lens · Inside the model</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230e3431'/%3E%3Cpath d='M12 9v22m16-22L15 20l13 11' fill='none' stroke='%23b3ead2' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=bd88c3df5373">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#1" aria-label="K-lens, первый пример"><span class="brand-mark">K</span><span>K-lens</span></a>
+ <div class="example-picker"><label for="exampleSelect">Пример</label><select id="exampleSelect" aria-label="Выбрать пример"></select></div>
+ <span class="model">Qwen <span>EN</span></span>
+</header>
+<main id="main" aria-busy="true">
+ <div id="status" role="status" aria-live="polite">Загружаем пример…</div>
+ <div id="workspace" class="workspace">
+  <section class="task" aria-label="Задача">
+   <div id="tokens" class="tokens" aria-label="Токены задачи. Нажмите на токен, чтобы увидеть прочтение."></div>
+   <p class="legend" title="Хотя бы одна целевая сущность обнаружена в исходном top-10 K-lens на одном из 11 сохранённых слоёв: 20, 24, …, 60. Цвет не меняется при ручном выборе слоя."><span class="legend-swatch"></span>Зелёный — в top-10 есть одна из целей задачи.</p>
+  </section>
+  <aside id="readout" class="readout" aria-label="Прочтение выбранного токена" hidden>
+   <div class="readout-top"><strong id="selectedToken"></strong><button id="closeReadout" class="close" aria-label="Закрыть прочтение" title="Закрыть">×</button></div>
+   <div class="controls"><label id="layerLabel" for="layerSlider">Слой <b id="layerValue"></b></label><button id="compareBtn" class="compare" aria-pressed="false">Сравнить с J++</button></div>
+   <input id="layerSlider" class="layer-slider" type="range" min="0" max="10" step="1" value="10" aria-label="Слой модели">
+   <div class="layer-hint"><span id="selectionMode"></span><span id="layerExtent">20–60</span></div>
+   <div id="columns" class="columns"></div>
+   <p id="contextNote" class="context-note" hidden></p>
+  </aside>
+ </div>
+ <footer>12 примеров · <a href="https://github.com/camila-blank/workspace-bench" target="_blank" rel="noopener">WorkspaceBench</a> · сохранённые прочтения</footer>
+</main>
+<script src="app.js?v=0de4c4ce418e" defer></script>
+</body>
+</html>

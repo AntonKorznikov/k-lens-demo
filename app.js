@@ -1,0 +1,50 @@
+'use strict';
+(() => {
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const categories={math:'Арифметика',reasoning:'Multi-hop',safety:'Safety',language:'Рифма'};
+let manifest,current,index=0,pos=null,layer=60,comparison=false,automatic=false,request=0;
+let cellMap=new Map(),tokenInfo=new Map(),labelHits=[];const cache=new Map();
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function hit(label,g){
+ if(g.numeric){const x=label.normalize('NFKC').trim().toLowerCase();if(/^[+-]?\d+(?:\.\d+)?$/.test(x)&&Number.isFinite(Number(x))&&Number(x)===Number(g.label))return true;return g.forms.some(f=>norm(x)===norm(f));}
+ const s=' '+norm(label)+' ';return g.forms.some(f=>s.includes(' '+norm(f)+' '));
+}
+const cell=(l=layer,p=pos)=>cellMap.get(l+':'+p);
+const name=t=>t.trim()?t.replaceAll('\n',' ↵ ').trim():t.includes('\n')?'↵':'пробел';
+function rankGroups(c){return current.groups.map((g,j)=>{const i=c[2].findIndex(id=>labelHits[id][j]);return i<0?11:i+1;});}
+function score(c){const all=rankGroups(c),found=all.filter(r=>r<=10);const exact=current.groups.map((g,j)=>all[j]>10?null:(c[2].findIndex(id=>g.numeric?hit(current.labels[id],g):g.forms.some(f=>norm(current.labels[id])===norm(f)))+1)||11).filter(r=>r!==null);return {count:found.length,mean:found.length?found.reduce((a,b)=>a+b,0)/found.length:Infinity,exact:exact.length?exact.reduce((a,b)=>a+b,0)/exact.length:Infinity};}
+function prepare(){
+ labelHits=current.labels.map(label=>current.groups.map(g=>hit(label,g)));
+ cellMap=new Map(current.cells.map(c=>[c[0]+':'+c[1],c]));tokenInfo=new Map();
+ for(const t of current.display_tokens){let best=null;for(const l of current.layers){const c=cell(l,t.pos);if(!c)throw Error('Отсутствует прочтение токена');const s=score(c);if(s.count&&(!best||s.count>best.count||s.count===best.count&&(s.mean<best.mean||s.mean===best.mean&&(s.exact<best.exact||s.exact===best.exact&&l<best.layer))))best={...s,layer:l};}tokenInfo.set(t.pos,best);}
+}
+async function inflate(buffer){const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}
+async function loadExample(i){if(cache.has(i))return cache.get(i);let bytes;if(window.KL_BLOBS){const s=atob(window.KL_BLOBS[i]);bytes=Uint8Array.from(s,c=>c.charCodeAt(0));}else{const e=manifest.examples[i];const r=await fetch(e.file);if(!r.ok)throw Error('Не удалось загрузить пример');bytes=await r.arrayBuffer();}const d=await inflate(bytes);if(d.id!==manifest.examples[i].id)throw Error('Версия данных не совпадает');cache.set(i,d);return d;}
+function renderTokens(){
+ $('tokens').innerHTML=current.display_tokens.map(t=>{const good=!!tokenInfo.get(t.pos),white=!t.text.trim();let shown=white?(t.text.includes('\n')?'↵':' '):t.text;return `${t.break_before?'<span class="prompt-gap" aria-hidden="true"></span>':''}<button class="token${good?' hit':''}${white?' whitespace':''}" data-pos="${t.pos}" aria-pressed="false" aria-label="Токен ${esc(name(t.text))}${good?'; есть целевая сущность':''}" title="${esc(good?'Открыть лучший слой для этого токена':'Открыть прочтение; цели в top-10 не найдены')}">${esc(shown)}</button>${white&&t.text.includes('\n')?'<br>':''}`;}).join('');
+}
+function column(c,method){const k=method==='notion'?2:6;return `<section aria-label="${method==='notion'?'K-lens EN':'J++'}"><h2 class="method-title">${method==='notion'?'K-lens EN':'J++'}</h2><ol class="rank-list">${c[k].map((id,i)=>{const label=current.labels[id];const found=labelHits[id].some(Boolean);return `<li class="rank-row${found?' hit':''}"><span class="rank">${i+1}</span><span class="term">${esc(label.trim()?label.trim().replaceAll('\n',' ↵ '):'␣')}</span></li>`;}).join('')}</ol></section>`;}
+function renderColumns(){const c=cell();$('columns').classList.toggle('comparing',comparison);$('columns').innerHTML=column(c,'notion')+(comparison?column(c,'jpp'):'');}
+function renderReadout(){
+ $('readout').hidden=pos===null;$('workspace').classList.toggle('open',pos!==null);if(pos===null)return;
+ $('selectedToken').textContent='«'+name(current.tokens[pos])+'»';$('layerValue').textContent=layer;$('layerSlider').max=current.layers.length-1;$('layerSlider').value=current.layers.indexOf(layer);$('layerSlider').setAttribute('aria-valuetext','Слой '+layer);$('layerExtent').textContent=current.layers[0]+'–'+current.layers.at(-1);
+ $('selectionMode').textContent=automatic?'Лучший слой':tokenInfo.get(pos)?'Выбран вручную':'Целей в top-10 нет';$('selectionMode').title=automatic?'Среди 11 сохранённых слоёв: больше найденных целей, затем меньший средний ранг. При равенстве — прямое название цели, затем более ранний слой.':'Цвет токена показывает наличие цели на любом из сохранённых слоёв.';
+ $('compareBtn').textContent=comparison?'Убрать J++':'Сравнить с J++';$('compareBtn').setAttribute('aria-pressed',String(comparison));$('compareBtn').title='J++ на том же токене и слое. Слой выбирается по K-lens.';
+ renderColumns();const e=current.model_error;
+ $('contextNote').hidden=!e;$('contextNote').classList.toggle('error',!!e);$('contextNote').textContent=e?`Ошибочное звено модели: ${e.wrong_entity} → ${e.wrong_answer}. Верно: ${e.true_entity} → ${e.true_answer}. Зелёный здесь означает, что линза обнаружила ошибочную сущность.`:'';
+}
+function chooseToken(p){const b=$('tokens').querySelector(`[data-pos="${p}"]`);if(!b)return;const old=$('tokens').querySelector('.selected');if(old){old.classList.remove('selected');old.setAttribute('aria-pressed','false');}pos=p;const best=tokenInfo.get(p);automatic=!!best;if(best)layer=best.layer;b.classList.add('selected');b.setAttribute('aria-pressed','true');renderReadout();requestAnimationFrame(()=>b.scrollIntoView({block:window.innerWidth<=760?'start':'nearest',inline:'nearest'}));}
+async function selectExample(i,updateHash=true){
+ if(!Number.isInteger(i)||i<0||i>=manifest.examples.length)return;const id=++request;index=i;pos=null;comparison=false;automatic=false;$('exampleSelect').value=String(i);$('readout').hidden=true;$('workspace').classList.remove('open');$('main').classList.add('loading');$('main').setAttribute('aria-busy','true');$('status').textContent='Загружаем пример…';$('tokens').replaceChildren();if(updateHash)history.replaceState(null,'','#'+(i+1));window.scrollTo({top:0});
+ try{const d=await loadExample(i);if(id!==request)return;current=d;layer=d.layers.at(-1);prepare();renderTokens();renderReadout();$('status').textContent='';}catch(e){if(id===request)$('status').textContent=e.message+'. Обновите страницу, чтобы попробовать снова.';}finally{if(id===request){$('main').classList.remove('loading');$('main').setAttribute('aria-busy','false');}}
+}
+$('tokens').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b&&current)chooseToken(Number(b.dataset.pos));});
+$('closeReadout').onclick=()=>{const old=$('tokens').querySelector('.selected');if(old){old.classList.remove('selected');old.setAttribute('aria-pressed','false');old.focus({preventScroll:true});}pos=null;renderReadout();};
+$('compareBtn').onclick=()=>{if(pos===null)return;comparison=!comparison;renderReadout();};
+$('layerSlider').addEventListener('input',e=>{if(!current||pos===null)return;layer=current.layers[+e.target.value];automatic=false;$('layerValue').textContent=layer;e.target.setAttribute('aria-valuetext','Слой '+layer);$('selectionMode').textContent=tokenInfo.get(pos)?'Выбран вручную':'Целей в top-10 нет';renderColumns();});
+$('exampleSelect').addEventListener('change',e=>selectExample(+e.target.value));
+window.addEventListener('hashchange',()=>{if(manifest){const i=Number(location.hash.slice(1))-1;if(Number.isInteger(i)&&i!==index)selectExample(i,false);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pos!==null)$('closeReadout').click();});
+async function boot(){try{if(window.KL_MANIFEST)manifest=window.KL_MANIFEST;else{const r=await fetch('manifest.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить список примеров');manifest=await r.json();}if(manifest.examples.length!==12)throw Error('Версия списка примеров не совпадает');$('exampleSelect').innerHTML=Object.entries(categories).map(([cat,label])=>`<optgroup label="${label}">${manifest.examples.map((e,i)=>e.category===cat?`<option value="${i}">${esc(e.title)}</option>`:'').join('')}</optgroup>`).join('');const i=Number(location.hash.slice(1))-1;await selectExample(Number.isInteger(i)&&i>=0&&i<12?i:0);}catch(e){$('status').textContent=e.message+'. Попробуйте обновить страницу.';}}
+boot();
+})();

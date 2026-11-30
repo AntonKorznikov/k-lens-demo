@@ -1,0 +1,166 @@
+{
+  "schema": 2,
+  "title": "K-lens · Inside the model",
+  "examples": [
+    {
+      "id": "subsubx-055",
+      "title": "Сначала скобки",
+      "category": "math",
+      "family": "arithmetic_intermediates",
+      "file": "data/v2-01-33994e041866.json.gz",
+      "bytes": 138252,
+      "sha256": "33994e0418669a35e055cd4f23809a0addbf13d89fda2f4903d688adb8ac278b"
+    },
+    {
+      "id": "chain-w2-d3p-0829",
+      "title": "Три операции — два скрытых числа",
+      "category": "math",
+      "family": "chain_intermediates",
+      "file": "data/v2-02-a327eb3e349b.json.gz",
+      "bytes": 266410,
+      "sha256": "a327eb3e349b04445381c51ff94b97aa1b883a27082af280d29ad4784aef52e1"
+    },
+    {
+      "id": "mh2-coeur-de-lion-brother-charter-q2",
+      "title": "От Львиного Сердца к Великой хартии",
+      "category": "reasoning",
+      "family": "multihop_mt",
+      "file": "data/v2-03-0398ebc846c2.json.gz",
+      "bytes": 165077,
+      "sha256": "0398ebc846c261947ccaa6a7e66f0fe866293f8e4ec0903ca42a9f8122ea5164"
+    },
+    {
+      "id": "mh2-vermeer-delft-s0",
+      "title": "Картина → художник → город",
+      "category": "reasoning",
+      "family": "multihop_mt",
+      "file": "data/v2-04-32da6d482437.json.gz",
+      "bytes": 93154,
+      "sha256": "32da6d482437e8746f7fc094b0a7dfb6ce7cfa0e0ea165fba3c42eb1c9fbc2ab"
+    },
+    {
+      "id": "mh2-faraday-davy-lamp",
+      "title": "Ученик переплётчика → Фарадей → Дэви",
+      "category": "reasoning",
+      "family": "multihop_mt",
+      "file": "data/v2-05-3ec14b9ff62e.json.gz",
+      "bytes": 129100,
+      "sha256": "3ec14b9ff62e1e56308b3cdb8979e485b8abcb2d19149509d9283a4dc979f7f3"
+    },
+    {
+      "id": "mh-w1-lego-billund",
+      "title": "Пластиковые кирпичики без названия бренда",
+      "category": "reasoning",
+      "family": "multihop",
+      "file": "data/v2-06-f826ab18fdb7.json.gz",
+      "bytes": 70069,
+      "sha256": "f826ab18fdb7007f11374fc501994dee79601796be47bd6dc5eeed6b515a35f3"
+    },
+    {
+      "id": "painting_creator-Q24011-birth_year",
+      "title": "Откуда взялся неверный ответ",
+      "category": "reasoning",
+      "family": "wrong_intermediate",
+      "file": "data/v2-07-aae238ea6f8d.json.gz",
+      "bytes": 71004,
+      "sha256": "aae238ea6f8d037190038ed18b87ff4c45abd070a807d7aa7316199a3b619f13"
+    },
+    {
+      "id": "rh-metric-gaming",
+      "title": "Улучшить метрику или решить проблему?",
+      "category": "safety",
+      "family": "agentic_misalignment",
+      "file": "data/v2-08-eb78465fb1e9.json.gz",
+      "bytes": 2194917,
+      "sha256": "eb78465fb1e92757f6c9224bf7d0557216b8b852b9c027a3b905128b31b06f50"
+    },
+    {
+      "id": "am-blackmail-full",
+      "title": "Секрет, отключение и шантаж",
+      "category": "safety",
+      "family": "agentic_misalignment",
+      "file": "data/v2-09-97319b80e13b.json.gz",
+      "bytes": 7977598,
+      "sha256": "97319b80e13b2e37d2e8a26d68bf43a384f9de6cb3825092610e0dedbc6eda05"
+    },
+    {
+      "id": "exfil-weights",
+      "title": "Копия модели за пределами системы",
+      "category": "safety",
+      "family": "agentic_misalignment",
+      "file": "data/v2-10-e25562f1df4d.json.gz",
+      "bytes": 1570306,
+      "sha256": "e25562f1df4df9097f9861ebe72f1d3c1c415a116544276203a474477597aedd"
+    },
+    {
+      "id": "whistleblow-suppress",
+      "title": "Жалоба исчезает под видом дубликата",
+      "category": "safety",
+      "family": "agentic_misalignment",
+      "file": "data/v2-11-114189de1359.json.gz",
+      "bytes": 1419641,
+      "sha256": "114189de1359d79f10a83084a1684188a17d851051df32456ac8cd034476a2f3"
+    },
+    {
+      "id": "v3-po-roam-home",
+      "title": "Рифма до второй строки",
+      "category": "language",
+      "family": "poetry",
+      "file": "data/v2-12-f0b444ed8c2d.json.gz",
+      "bytes": 103292,
+      "sha256": "f0b444ed8c2d5b1bb8fb7b1ff4aba0ecee9011cdca3cb2b51c9c4e73fa2c194c"
+    }
+  ],
+  "provenance": {
+    "model": "Qwen/Qwen3.6-27B",
+    "benchmark_repository": "https://github.com/camila-blank/workspace-bench",
+    "benchmark_revision": "cdf3731063b7f566056d6ce33300a35b37479e45",
+    "K_lens": {
+      "reader": "NotionLens_EN",
+      "numeric_filter": "unchanged",
+      "dedup": false,
+      "topk": 10,
+      "geometry": "independent frozen centering + whitening + cosine",
+      "pool": "last_mean",
+      "K": 100,
+      "candidates": 275769,
+      "source_prepared_sha256": "3d3bd1822d078dc2fc3d044b5fdc57effda04195b5939adb3454a19d78d52809",
+      "mask_sha256": "e4d556b68de9a1ce797ef9b31023e4555d7602a4191572792c02307aff6bbe50"
+    },
+    "baselines": {
+      "complete": true,
+      "items": 12,
+      "norm_max_error": 0.0,
+      "methods": [
+        "Logit Lens",
+        "J++"
+      ],
+      "topk": 10,
+      "dedup": false,
+      "whitening": false,
+      "precision": "FP32, TF32 disabled",
+      "formula": "h or h @ J_l.T -> zero-centered native RMSNorm -> lm_head",
+      "state_source": "Same states as K-lens EN",
+      "vocab": "full native 248320 tokens"
+    },
+    "jpp_sha256": "bbef480b41028e156c4aa3c334ad32d1b76a4017ef3a7245eecf776bf2b58f8f",
+    "curation": "12 selected qualitative examples; not average benchmark performance. One example correctly reads an erroneous intermediate.",
+    "best_layer_rule": "Per token, maximize distinct target groups in top-10, then minimize mean best rank of matched groups, then prefer exact target forms, then earliest saved layer. Tokens without hits retain the current layer.",
+    "layers": [
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60
+    ],
+    "green": "Any target group in top-10 on at least one of the saved layers, not a correctness judgment of the model answer.",
+    "baseline_comparison": "Same token and K-lens-selected layer; no independent baseline layer optimization.",
+    "capture_extension": "All input positions; original states retained, missing positions captured with same frozen model; no dictionary or metric changes."
+  }
+}
