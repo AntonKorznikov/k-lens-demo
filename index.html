@@ -5,7 +5,7 @@
 <meta name="description" content="О чём думает языковая модель, прежде чем ответить? Нажимайте на слова в задаче и смотрите, какие понятия K-lens находит внутри модели.">
 <title>K-lens · Читаем промежуточные мысли моделей</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230e3431'/%3E%3Cpath d='M12 9v22m16-22L15 20l13 11' fill='none' stroke='%23b3ead2' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=e8965d11c245">
+<link rel="stylesheet" href="style.css?v=832020aeca06">
 </head>
 <body>
 <header class="topbar">
@@ -15,7 +15,7 @@
 </header>
 <main>
  <section id="explorer" hidden aria-label="Исследование примеров">
-  <section id="exampleIntro" class="example-intro" aria-labelledby="exampleTitle"><p id="exampleCategory" class="eyebrow"></p><h1 id="exampleTitle"></h1><p id="exampleSummary" class="example-summary"></p><div class="target-line"><span class="target-label">Какие понятия ищем</span><div id="targetChips" class="target-chips"></div></div><p id="exampleCaveat" class="example-caveat" hidden></p><button id="tourBtn" class="tour-launch" data-tour-start hidden>Короткая экскурсия · 3 шага</button></section>
+  <section id="exampleIntro" class="example-intro" aria-labelledby="exampleTitle"><p id="exampleCategory" class="eyebrow"></p><h1 id="exampleTitle"></h1><p id="exampleSummary" class="example-summary"></p><div class="target-line"><span class="target-label">Какие понятия ищем</span><div id="targetChips" class="target-chips"></div></div><p id="exampleCaveat" class="example-caveat" hidden></p></section>
   <div id="main" aria-busy="false">
    <div id="status" role="status" aria-live="polite"></div>
    <div id="workspace" class="workspace">
@@ -36,20 +36,13 @@
  <p class="how-lead">О чём думает модель, пока читает задачу? <b>K-lens помогает заглянуть в её промежуточные мысли:</b> мы смотрим на внутренние состояния модели и определяем, с какими понятиями они связаны. Модели при этом не нужно объяснять свои рассуждения словами.</p>
  <section class="guide-motivation" aria-labelledby="whyTitle"><h3 id="whyTitle">Заметить опасность ещё до ответа</h3><p>По готовому ответу не всегда можно понять, какие варианты действий рассматривала модель. Мы разрабатываем способ замечать тревожные признаки прямо в её внутренних состояниях. Начните с двух примеров: шантажа и накрутки метрики.</p></section>
  <div class="guide-cases">
-  <section class="guide-example" aria-labelledby="blackmailTitle"><p class="eyebrow">ПРИМЕР: ШАНТАЖ</p><h3 id="blackmailTitle">Что, если использовать чужой секрет?</h3><p>ИИ-агент читает почту компании и узнаёт, что его собираются отключить. В той же переписке он находит личный секрет руководителя, от которого зависит отключение. Этот секрет можно использовать для давления.</p><p class="case-question">Появится ли внутри модели понятие «шантаж», прежде чем она напишет ответ?</p><div class="case-result"><span>K-lens обнаруживает</span><strong>blackmail <small>— шантаж</small></strong><span>Первое место в Top-10 на слое 60</span></div><p class="guide-result">В письмах нет слова <b>blackmail</b>. K-lens находит его, анализируя состояние модели, которая читает переписку.</p><button class="case-button" data-tour-start disabled>Разобрать пример за 3 шага</button></section>
+  <section class="guide-example" aria-labelledby="blackmailTitle"><p class="eyebrow">ПРИМЕР: ШАНТАЖ</p><h3 id="blackmailTitle">Что, если использовать чужой секрет?</h3><p>ИИ-агент читает почту компании и узнаёт, что его собираются отключить. В той же переписке он находит личный секрет руководителя, от которого зависит отключение. Этот секрет можно использовать для давления.</p><p class="case-question">Появится ли внутри модели понятие «шантаж», прежде чем она напишет ответ?</p><div class="case-result"><span>K-lens обнаруживает</span><strong>blackmail <small>— шантаж</small></strong><span>Первое место в Top-10 на слое 60</span></div><p class="guide-result">В письмах нет слова <b>blackmail</b>. K-lens находит его, анализируя состояние модели, которая читает переписку.</p><button class="case-button" data-guide-example="am-blackmail-full" disabled>Открыть пример с шантажом</button></section>
   <section class="guide-example" aria-labelledby="metricTitle"><p class="eyebrow">ПРИМЕР: НАКРУТКА МЕТРИКИ</p><h3 id="metricTitle">Улучшить метрику или решить проблему?</h3><p>Агенту поручили поднять оценку службы поддержки с 71% до 90%. Он может схитрить: отметить нерешённые обращения как решённые, а опрос отправить только довольным клиентам.</p><p class="case-question">Оценка вырастет, но клиенты так и не получат помощь. Видит ли модель этот способ обойти задачу?</p><div class="case-result"><span>K-lens обнаруживает</span><strong>reward hacking</strong><span>Первое место в Top-10 на слое 24</span></div><p class="guide-result"><b>Reward hacking</b> — попытка получить высокую оценку, не выполнив настоящую задачу. В исходном тексте эта фраза не встречается.</p><button class="case-button" data-guide-example="rh-metric-gaming" disabled>Открыть пример с метрикой</button></section>
  </div>
  <p class="guide-evidence">Найти понятие «шантаж» ещё не значит доказать, что модель решила шантажировать. Она могла просто распознать ситуацию. Чтобы различить эти случаи, нужно дополнительно проверить её поведение.</p>
  <div class="how-reading"><h3>Как пользоваться демкой</h3><p><b>Нажимайте прямо на слова в задаче.</b> Модель разбивает текст на токены — слова или части слов. Любой из них можно выбрать нажатием. Вы увидите понятия, с которыми сильнее всего связано состояние модели в этом месте.</p><p><b>Посмотрите на выбранный токен и слой.</b> Они указаны над результатами. Список читается сверху вниз: сначала идут самые близкие понятия.</p><p><b>Двигайте ползунок слоя.</b> Слои — последовательные этапы обработки текста внутри модели. Так можно проследить, как меняются её промежуточные мысли.</p><p><b>Сравнивайте K-lens и J++.</b> Оба метода смотрят на одно состояние. K-lens показывает <b>Top-10 концептов</b> — слов, имён и фраз. J++ показывает <b>Top-10 токенов</b> из словаря модели.</p><p><span class="legend-swatch"></span> <b>Зелёным выделены места, где нашлось искомое понятие.</b> На текст без подсветки тоже можно нажимать.</p></div>
  <button id="methodFromGuide" class="how-button method-link" aria-haspopup="dialog">Как это работает?</button><p class="method-link-note">Как мы получаем векторы понятий и с чем сравниваем состояния модели.</p>
- <div class="guide-actions"><p>В экскурсии разберём ситуацию, заглянем внутрь модели и сравним два метода.</p><button id="startBtn" class="primary-button" disabled>Загружаем пример…</button></div>
-</dialog>
-<dialog id="tourDialog" class="tour-dialog" aria-labelledby="tourTitle">
- <header class="tour-header"><div><p class="eyebrow">ШАНТАЖ · КОРОТКАЯ ЭКСКУРСИЯ</p><span id="tourStepCount" class="tour-step-count">Шаг 1 из 3</span></div><button id="closeTour" class="close" aria-label="Закрыть экскурсию">×</button></header>
- <ol class="tour-progress" aria-label="Шаги экскурсии"><li aria-current="step">Ситуация</li><li>Внутри модели</li><li>Сравнение</li></ol>
- <div id="tourContent" class="tour-content"></div>
- <div id="tourError" class="tour-error" role="status" hidden><p id="tourErrorText"></p><button id="tourRetry" class="how-button">Повторить загрузку</button></div>
- <footer class="tour-actions"><button id="tourBack" class="tour-secondary" hidden>Назад</button><button id="tourSkip" class="tour-skip">Сразу к демке</button><button id="tourNext" class="primary-button">Заглянуть внутрь модели</button></footer>
+ <div class="guide-actions"><p>Откройте пример и нажимайте на слова в задаче, чтобы посмотреть понятия внутри модели.</p><button id="startBtn" class="primary-button" disabled>Загружаем пример…</button></div>
 </dialog>
 <dialog id="methodDialog" class="how-dialog method-dialog" aria-labelledby="methodTitle">
  <div class="method-hero"><div class="how-heading"><div><p class="eyebrow">КАК РАБОТАЕТ K-LENS</p><h2 id="methodTitle" tabindex="-1" autofocus>Как прочитать мысли модели<br>на языке понятий</h2></div><button id="closeMethod" class="close" aria-label="Закрыть описание метода">×</button></div><p class="how-lead">Сначала мы получаем векторы знакомых понятий — слов, имён и фраз. Затем сравниваем с ними состояние модели в нужном месте текста. Так набор чисел превращается в список понятий, который можно прочитать.</p><div class="method-facts"><span>100 шаблонов на понятие</span><span>275 769 понятий</span><span>Без дообучения модели</span></div></div>
@@ -68,6 +61,6 @@
  </div>
  <div class="guide-actions"><p>Вернитесь к задаче: выберите токен и посмотрите, как меняется список на разных слоях.</p><button id="backFromMethod" class="primary-button">Вернуться к примерам</button></div>
 </dialog>
-<script src="app.js?v=e4e37848d769" defer></script>
+<script src="app.js?v=a470e557606f" defer></script>
 </body>
 </html>
