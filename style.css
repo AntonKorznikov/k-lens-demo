@@ -27,6 +27,7 @@
 .method-badge{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:5px 8px;border-radius:6px;background:#edf0f2;color:#56626a;white-space:nowrap}
 .method-ours .method-badge{background:#dcefe2;color:#205538}
 .method-name{font-size:20px;letter-spacing:-.4px;font-weight:600;color:var(--ink)}
+.method-kind{font-size:14px;line-height:1.45;font-weight:550;color:#506a5c}
 .comparison-note{font-size:13px;line-height:1.6;color:var(--muted);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .how-dialog{width:min(1000px,calc(100% - 40px));padding:32px}
 .how-heading h2{font-size:34px;line-height:1.17;outline:none}

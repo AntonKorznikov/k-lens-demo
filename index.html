@@ -5,7 +5,7 @@
 <meta name="description" content="Загляните внутрь языковой модели: 16 примеров с понятными объяснениями, прочтениями K-lens EN и сравнением с J++.">
 <title>K-lens · Что видно внутри модели</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230e3431'/%3E%3Cpath d='M12 9v22m16-22L15 20l13 11' fill='none' stroke='%23b3ead2' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=5afd2a570d65">
+<link rel="stylesheet" href="style.css?v=ba3115b7c584">
 </head>
 <body>
 <header class="topbar">
@@ -24,7 +24,7 @@
      <div class="readout-top"><strong id="selectedToken"></strong><button id="closeReadout" class="close" aria-label="Закрыть прочтение" title="Закрыть">×</button></div>
      <div class="controls"><label id="layerLabel" for="layerSlider">Слой <b id="layerValue"></b></label><button id="compareBtn" class="compare" aria-pressed="false">Сравнить с J++</button></div>
      <input id="layerSlider" class="layer-slider" type="range" min="0" max="10" step="1" value="10" aria-label="Слой модели">
-     <div class="layer-hint"><span id="selectionMode"></span><span id="layerExtent">20–60</span></div><div id="columns" class="columns"></div><p id="comparisonNote" class="comparison-note">Один токен, один слой, два метода. Показаны 10 ближайших понятий каждого метода.</p><p id="contextNote" class="context-note" hidden></p>
+     <div class="layer-hint"><span id="selectionMode"></span><span id="layerExtent">20–60</span></div><div id="columns" class="columns"></div><p id="comparisonNote" class="comparison-note">Один токен, один слой, два метода. Слева — Top-10 концептов K-lens, справа — Top-10 токенов J++.</p><p id="contextNote" class="context-note" hidden></p>
     </aside>
    </div>
   </div>
@@ -39,12 +39,12 @@
  <div class="how-steps">
   <section class="how-step"><span class="step-number">1</span><h3>Читаем задачу</h3><p>Модель разбивает текст на <b>токены</b> — слова или части слов. На каждом слое у токена есть числовое представление, которое зависит от уже прочитанного текста.</p></section>
   <section class="how-step"><span class="step-number">2</span><h3>Прикладываем линзу</h3><p>K-lens сравнивает это представление со словарём понятий, собранным в той же модели. Так вместо длинного вектора чисел мы получаем <b>10 ближайших понятий</b>.</p></section>
-  <section class="how-step"><span class="step-number">3</span><h3>Сравниваем методы</h3><p>Слева — <b>K-lens · Our new SOTA</b>, справа — <b>J++ · Current SOTA</b>. Оба читают один токен на одном слое. Смотрите, появляется ли нужное имя и на какой позиции.</p></section>
+  <section class="how-step"><span class="step-number">3</span><h3>Сравниваем методы</h3><p>Слева — <b>Top-10 концептов K-lens</b>: слова, имена и целые фразы. Справа — <b>Top-10 токенов J++</b> из словаря модели: это могут быть слова или их части. Оба метода читают одно состояние на одном слое. Смотрите, появляется ли нужное имя и на какой позиции.</p></section>
  </div>
  <div class="how-reading"><h3>Что попробовать</h3><p><b>Нажмите на текст задачи:</b> откроется прочтение выбранного токена. Это может быть слово целиком или его часть.</p><p><b>Подвигайте ползунок слоя:</b> проследите, как меняются понятия. Сравнение с J++ включено сразу; его можно скрыть.</p><p><span class="legend-swatch"></span> <b>Зелёный:</b> целевое понятие найдено в top-10 K-lens хотя бы на одном сохранённом слое. Клик выбирает лучший слой по известным целям задачи.</p><p><b>Выберите другую задачу сверху:</b> здесь <span data-example-count>16</span> примеров — цепочки фактов, безопасность, рифма и арифметика.</p></div>
  <details class="how-details"><summary>Чуть подробнее о методе и ограничениях</summary><p>Здесь используется Qwen3.6-27B и английский словарь K-lens. Для понятия усредняются представления из 100 контекстов. Состояния центрируются и проходят whitening — преобразование, выравнивающее масштаб направлений. Затем сравниваем их по косинусной близости.</p><p>Показаны 11 сохранённых слоёв: 20, 24, …, 60. Лучший слой выбирается по известным целям задачи, поэтому это удобный способ исследовать пример, а не независимая оценка качества. Примеры отобраны для демонстрации; это не средние результаты бенчмарка.</p><p>Прочтение отражает близость представлений. Например, <em>blackmail</em> может указывать на распознавание ситуации шантажа; само по себе это не доказывает, что модель решила шантажировать. J++ использует собственное исходное преобразование, без whitening K-lens.</p></details>
  <div class="guide-actions"><p>Начните с готового сравнения, затем исследуйте другие токены и слои.</p><button id="startBtn" class="primary-button" disabled>Загружаем пример…</button></div>
 </dialog>
-<script src="app.js?v=01d89d7779d9" defer></script>
+<script src="app.js?v=d52dfa8d53d7" defer></script>
 </body>
 </html>
