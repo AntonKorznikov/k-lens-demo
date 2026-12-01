@@ -3,7 +3,7 @@
 Interactive exploration of 16 selected WorkspaceBench examples with K-lens EN and J++.
 Every fresh visit (including QR and direct example links) opens a guide with two safety examples: blackmail and reward hacking. The default is blackmail, at its existing annotated focus (token position 686, layer 60). Comparison is enabled: K-lens EN / Our new SOTA on the left, J++ / Current SOTA on the right. Direct example links retain their requested example behind the guide. A separate “Как это работает?” button opens a detailed method explanation, including suffix pooling over 100 templates, independent centering/ZCA whitening, and cosine ranking.
 
-Each example includes a short Russian scenario summary and its target concepts. Source text uses continuous inline token spans with no added spacing or visible newline symbols. Tokens remain clickable and keyboard accessible (Enter / Space). The comparison also opens automatically when switching examples.
+Each example includes a short Russian scenario summary and its target concepts. Source text uses continuous inline token spans with no added spacing or visible newline symbols. Tokens remain clickable and keyboard accessible (Enter / Space). K-lens and J++ are always shown side by side for the same token and layer; there is no comparison toggle.
 Long prompts start with a clearly labelled excerpt around the selected token; the full unchanged input is available with one button. This display does not recalculate activations on the excerpt. The interface adapts to phones and desktop screens.
 
 ## Data and interpretation
@@ -34,3 +34,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open http://127.0.0.1:8000/ in a modern browser.
 The gzip data files are decoded in the browser, so serve them without a `Content-Encoding: gzip` header.
+
+## Method equations
+
+The method guide uses LaTeX formulas rendered to standalone SVG paths with MathJax 4.1.3. No remote fonts, CDN, or browser math runtime are required. The readable source and descriptions are in `assets/math/formulas.json`. To rebuild after changing a formula, install the generator outside this static checkout:
+
+```sh
+npm install --prefix /tmp/k-lens-method-math --no-audit --no-fund @mathjax/src@4.1.3
+node scripts/render-math.cjs /tmp/k-lens-method-math
+```
+
+MathJax is licensed under Apache-2.0; see `assets/math/LICENSE-MathJax`.

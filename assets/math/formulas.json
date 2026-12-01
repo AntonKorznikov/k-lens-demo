@@ -1,0 +1,10 @@
+[
+  {"id":"template","tex":"\\mathbf{v}_{\\ell,j}(c)=\\frac{1}{|S_j(c)|}\\sum_{t\\in S_j(c)}\\mathbf{h}^{(j,c)}_{\\ell,t}","alt":"Вектор понятия в шаблоне — среднее состояний токенов суффикса на слое ℓ."},
+  {"id":"prototype","tex":"\\mathbf{p}_{\\ell}(c)=\\frac{1}{K}\\sum_{j=1}^{K}\\mathbf{v}_{\\ell,j}(c),\\qquad K=100","alt":"Прототип понятия на слое ℓ — среднее векторов из 100 шаблонов."},
+  {"id":"whitening","tex":"\\begin{aligned}\\widetilde{\\mathbf h}&=W_{\\ell}(\\mathbf h-\\boldsymbol\\mu_{\\ell})\\\\[6pt]\\widetilde{\\mathbf p}_{\\ell}(c)&=W_{\\ell}\\bigl(\\mathbf p_{\\ell}(c)-\\boldsymbol\\mu_{\\ell}\\bigr)\\end{aligned}","alt":"Из состояния и прототипа вычитается одно среднее, затем к ним применяется одна матрица whitening."},
+  {"id":"covariance","tex":"C_{\\ell}=U_{\\ell}\\operatorname{diag}(\\lambda_i)U_{\\ell}^{\\mathsf T}","alt":"Собственные векторы и собственные значения ковариации фона."},
+  {"id":"zca","tex":"W_{\\ell}=U_{\\ell}\\operatorname{diag}\\!\\left((\\lambda_i+\\varepsilon)^{-\\frac12}\\right)U_{\\ell}^{\\mathsf T}","alt":"Регуляризованное ZCA-преобразование по собственным значениям ковариации."},
+  {"id":"ridge","tex":"\\varepsilon=0.1\\,\\max\\!\\left(\\frac{1}{d}\\sum_{i=1}^{d}\\lambda_i,\\;10^{-12}\\right)","alt":"Регуляризация — одна десятая среднего собственного значения с нижней границей 10 в минус двенадцатой степени."},
+  {"id":"cosine","tex":"s_{\\ell}(c\\mid\\mathbf h)=\\frac{\\widetilde{\\mathbf h}^{\\mathsf T}\\widetilde{\\mathbf p}_{\\ell}(c)}{\\lVert\\widetilde{\\mathbf h}\\rVert_2\\,\\lVert\\widetilde{\\mathbf p}_{\\ell}(c)\\rVert_2}","alt":"Оценка понятия — скалярное произведение преобразованных векторов, делённое на произведение их длин."},
+  {"id":"top10","tex":"\\operatorname{Top10}_{c\\in\\mathcal D}\\;s_{\\ell}(c\\mid\\mathbf h)","alt":"Выбираем десять понятий словаря с наибольшим косинусным сходством."}
+]
