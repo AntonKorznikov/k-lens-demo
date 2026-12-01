@@ -1,8 +1,9 @@
 'use strict';
 (() => {
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const categories={safety:'Безопасность ИИ',reasoning:'Рассуждения и факты',language:'Рифма',math:'Арифметика'};
+const categories={safety:'Безопасность ИИ',reasoning:'Рассуждения и факты',language:'Рифма',math:'Числа'};
 const START_EXAMPLE='am-blackmail-full';
+const GEOMETRY_EXAMPLE='number-geometry';
 let manifest,current,index=0,pos=null,layer=60,automatic=false,request=0,fullText=false;
 let cellMap=new Map(),tokenInfo=new Map(),labelHits=[];const cache=new Map(),pendingExamples=new Map();
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -45,7 +46,9 @@ function renderReadout(){
 }
 function chooseToken(p,{scroll=true}={}){const b=$('tokens').querySelector(`[data-pos="${p}"]`);if(!b)return;const old=$('tokens').querySelector('.selected');if(old){old.classList.remove('selected');old.setAttribute('aria-pressed','false');}pos=p;const best=tokenInfo.get(p);automatic=!!best;if(best)layer=best.layer;b.classList.add('selected');b.setAttribute('aria-pressed','true');$('workspace').classList.toggle('interacting',scroll);renderReadout();if(scroll)requestAnimationFrame(()=>b.scrollIntoView({block:window.innerWidth<=760?'start':'nearest',inline:'nearest'}));}
 async function selectExample(i,updateHash=true){
- $('numberGeometry').hidden=true;$('geometryNav').removeAttribute('aria-current');
+ if(!Number.isInteger(i)||i<0||i>=manifest.examples.length)return;
+ if(manifest.examples[i].kind==='geometry')return showGeometry(i,updateHash);
+ $('numberGeometry').hidden=true;
  if(!Number.isInteger(i)||i<0||i>=manifest.examples.length)return;const id=++request;index=i;current=null;pos=null;automatic=false;fullText=false;const meta=manifest.examples[i];$('explorer').hidden=false;$('examplePicker').hidden=false;$('exampleIntro').hidden=false;$('exampleCategory').textContent=categories[meta.category];$('exampleTitle').textContent=meta.title;$('exampleSummary').textContent=meta.overview;$('targetChips').innerHTML=meta.target_captions.map(t=>`<span class="target-chip">${esc(t)}</span>`).join('');$('exampleCaveat').hidden=!meta.caveat;$('exampleCaveat').textContent=meta.caveat||'';$('exampleSelect').value=String(i);$('readout').hidden=true;$('workspace').classList.remove('open','interacting');$('main').classList.add('loading');$('main').setAttribute('aria-busy','true');$('status').textContent='Загружаем результаты примера…';$('tokens').replaceChildren();$('toggleText').hidden=true;$('excerptNote').hidden=true;$('startBtn').disabled=true;$('startBtn').textContent=meta.id===START_EXAMPLE?'Открыть пример с шантажом':'Открыть выбранный пример';if(updateHash)history.pushState(null,'','#example='+encodeURIComponent(meta.id));window.scrollTo({top:0});
  try{const d=await loadExample(i);if(id!==request)return;current=d;layer=d.layers.at(-1);prepare();renderTokens();const focus=d.groups.find(g=>g.focus)?.focus;chooseToken(focus?.pos??d.display_tokens[0].pos,{scroll:false});$('status').textContent='';}catch(e){if(id===request)$('status').textContent=e.message+'. Обновите страницу, чтобы попробовать снова.';}finally{if(id===request){$('main').classList.remove('loading');$('main').setAttribute('aria-busy','false');$('startBtn').disabled=false;}}
 }
@@ -56,12 +59,11 @@ $('closeReadout').onclick=()=>{const old=$('tokens').querySelector('.selected');
 $('layerSlider').addEventListener('input',e=>{if(!current||pos===null)return;layer=current.layers[+e.target.value];automatic=false;renderReadout();});
 $('exampleSelect').addEventListener('change',e=>selectExample(+e.target.value));
 function openGuide(){if(!$('howDialog').open){$('howDialog').showModal();$('howDialog').scrollTop=0;}}
-function showGeometry(updateHash=false){++request;$('explorer').hidden=true;$('examplePicker').hidden=true;$('numberGeometry').hidden=false;$('geometryNav').setAttribute('aria-current','page');$('startBtn').disabled=false;$('startBtn').textContent='Открыть геометрию чисел';if(updateHash&&location.hash!=='#geometry')history.pushState(null,'','#geometry');window.scrollTo({top:0});return window.KL_NUMBER_GEOMETRY.show();}
-function followRoute(){if(!manifest)return;const hash=location.hash.slice(1);if(hash==='geometry')return showGeometry();let id=START_EXAMPLE;try{if(hash&&hash!=='intro')id=hash.startsWith('example=')?decodeURIComponent(hash.slice(8)):(manifest.legacy_example_ids||[])[Number(hash)-1];}catch{ /* Invalid links fall back to the opening example. */ }let i=manifest.examples.findIndex(e=>e.id===id);if(i<0)i=Math.max(0,manifest.examples.findIndex(e=>e.id===START_EXAMPLE));if(hash==='intro')openGuide();return selectExample(i,false);}
+function showGeometry(i,updateHash=false){++request;index=i;current=null;pos=null;automatic=false;$('explorer').hidden=true;$('examplePicker').hidden=false;$('exampleSelect').value=String(i);$('numberGeometry').hidden=false;$('startBtn').disabled=false;$('startBtn').textContent='Открыть выбранный пример';if(updateHash)history.pushState(null,'','#example='+encodeURIComponent(manifest.examples[i].id));window.scrollTo({top:0});return window.KL_NUMBER_GEOMETRY.show();}
+function followRoute(){if(!manifest)return;const hash=location.hash.slice(1);let id=START_EXAMPLE;try{if(hash==='geometry')id=GEOMETRY_EXAMPLE;else if(hash&&hash!=='intro')id=hash.startsWith('example=')?decodeURIComponent(hash.slice(8)):(manifest.legacy_example_ids||[])[Number(hash)-1];}catch{ /* Invalid links fall back to the opening example. */ }let i=manifest.examples.findIndex(e=>e.id===id);if(i<0)i=Math.max(0,manifest.examples.findIndex(e=>e.id===START_EXAMPLE));if(hash==='intro')openGuide();return selectExample(i,false);}
 window.addEventListener('hashchange',followRoute);
 $('startBtn').onclick=()=>$('howDialog').close();
 $('guideBtn').onclick=openGuide;
-document.querySelectorAll('[data-open-geometry]').forEach(b=>b.onclick=()=>{if($('methodDialog').open)$('methodDialog').close();if($('howDialog').open)$('howDialog').close();showGeometry(true);});
 function openMethod(){if(!$('methodDialog').open){$('methodDialog').showModal();$('methodDialog').scrollTop=0;}}
 $('howBtn').onclick=openMethod;
 $('methodFromGuide').onclick=openMethod;
@@ -69,7 +71,7 @@ $('closeMethod').onclick=()=>$('methodDialog').close();
 $('backFromMethod').onclick=()=>{$('methodDialog').close();if($('howDialog').open)$('howDialog').close();};
 document.querySelectorAll('[data-method-target]').forEach(b=>b.onclick=()=>{const target=$(b.dataset.methodTarget);target.scrollIntoView({block:'start'});target.focus({preventScroll:true});});
 $('methodDialog').addEventListener('click',e=>{if(e.target===$('methodDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
-document.querySelectorAll('[data-guide-example]').forEach(b=>b.onclick=()=>{if(!manifest)return;const id=b.dataset.guideExample;const i=manifest.examples.findIndex(e=>e.id===id);if(i<0)return;if($('howDialog').open)$('howDialog').close();if(current?.id!==id)selectExample(i);});
+document.querySelectorAll('[data-guide-example]').forEach(b=>b.onclick=()=>{if(!manifest)return;const id=b.dataset.guideExample;const i=manifest.examples.findIndex(e=>e.id===id);if(i<0)return;if($('methodDialog').open)$('methodDialog').close();if($('howDialog').open)$('howDialog').close();if(current?.id!==id)selectExample(i);});
 $('closeHow').onclick=()=>$('howDialog').close();
 $('howDialog').addEventListener('click',e=>{if(e.target===$('howDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&pos!==null)$('closeReadout').click();});

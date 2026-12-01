@@ -1,6 +1,6 @@
 # K-lens demo
 
-Interactive exploration of 16 selected WorkspaceBench examples with K-lens EN and J++.
+Interactive exploration of 17 examples: 16 selected WorkspaceBench cases with K-lens EN and J++, plus number geometry in the same example picker.
 Every fresh visit (including QR and direct example links) opens a guide with two safety examples: blackmail and reward hacking. The default is blackmail, at its existing annotated focus (token position 686, layer 60). Comparison is enabled: K-lens EN / Our new SOTA on the left, J++ / Current SOTA on the right. Direct example links retain their requested example behind the guide. A separate “Как это работает?” button opens a detailed method explanation, including suffix pooling over 100 templates, independent centering/ZCA whitening, and cosine ranking.
 
 Each example includes a short Russian scenario summary and its target concepts. Source text uses continuous inline token spans with no added spacing or visible newline symbols. Tokens remain clickable and keyboard accessible (Enter / Space). K-lens and J++ are always shown side by side for the same token and layer; there is no comparison toggle.
@@ -8,7 +8,7 @@ Long prompts start with a clearly labelled excerpt around the selected token; th
 
 ## Data and interpretation
 
-- 5 multi-hop, 8 safety, 1 rhyme, and 2 arithmetic examples (arithmetic is last).
+- 5 multi-hop, 8 safety, 1 rhyme, and 2 arithmetic examples plus one number-geometry example in the shared “Числа” group.
 - Saved layers: 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, and 60.
 - Green means at least one annotated target occurs in K-lens top-10 at a saved layer.
 - The default layer is chosen using the annotated targets; J++ is shown at the same token and layer.
@@ -23,7 +23,9 @@ Dataset provenance and selection rules are recorded in `manifest.json`.
 
 ## Number geometry
 
-The `#geometry` section shows the measured 3D PCA of K-lens numeric prototypes for all integers −100…100 at block index 25 of the same Qwen checkpoint. The default is the K-lens geometry: independent WikiText whitening followed by unit normalization; color encodes the number. Multiples of 10, including zero, are ringed and labelled. The default orthographic camera makes the two approximately symmetric branches and their upper rim visible. Rotation, zoom, keyboard-accessible camera buttons and a numeric point selector keep the observation inspectable.
+The `#example=number-geometry` example shows the measured 3D PCA of K-lens numeric prototypes for all integers −100…100 at block index 25 of the same Qwen checkpoint. The default is the K-lens geometry: independent WikiText whitening followed by unit normalization; color encodes the number. Multiples of 10, including zero, are ringed and labelled. The default orthographic camera makes the two approximately symmetric branches and their upper rim visible. Rotation, zoom, keyboard-accessible camera buttons and a numeric point selector keep the observation inspectable.
+
+The shared example selector stays visible on number geometry, just as on text examples. The legacy `#geometry` URL remains supported. There is no separate geometry button in the header or promotional geometry card in the guide.
 
 The copy explains the broader method: the same procedure produces a vector representation for any tokenizable string, including a concept, phrase, name, number, or formula. The wings are an observation in a particular PCA projection, not a claim of exact symmetry or an intrinsic three-dimensional shape.
 

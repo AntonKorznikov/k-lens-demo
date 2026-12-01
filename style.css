@@ -253,13 +253,9 @@
 }
 :root{--geometry-low:#377b88;--geometry-high:#d18b42}
 .brand-group{flex-wrap:wrap}
-.geometry-nav{display:inline-flex;align-items:center;text-align:center;min-height:44px}
-.geometry-nav[aria-current=page]{background:#e0f0e5;border-color:#aec9b7;color:#23543a}
 .number-geometry{max-width:1220px;margin:6px auto 0}
 .geometry-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
-.geometry-intro h1{font-size:clamp(32px,3.8vw,48px);font-weight:550;letter-spacing:-1.3px;line-height:1.15;margin:0 0 18px}
 .geometry-lead{font-size:18px;line-height:1.7;color:#506a5c;max-width:880px;margin:0}
-.geometry-back{flex-shrink:0;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;padding:11px 15px;min-height:44px;font-size:14px;background:white}
 .geometry-universal{background:#edf5f0;border:1px solid #d2e3d8;border-radius:14px;padding:24px 28px;margin:28px 0}
 .geometry-universal h2{font-size:23px;line-height:1.35;font-weight:550;margin:0 0 12px;letter-spacing:-.3px}
 .geometry-universal p{font-size:16px;line-height:1.7;color:#506a5c;margin:12px 0 0;max-width:1000px}
@@ -274,7 +270,7 @@
 .geometry-check{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;color:#486452;cursor:pointer}
 .geometry-check input{width:17px;height:17px;accent-color:var(--green)}
 .geometry-button{border:1px solid #d1ded6;background:white;border-radius:8px;padding:10px 14px;min-height:44px;color:#345a42;font-size:14px;line-height:1.35}
-.geometry-button:hover,.geometry-back:hover{background:#edf5ef}
+.geometry-button:hover{background:#edf5ef}
 .geometry-plot{width:100%;display:block;touch-action:none;user-select:none;overflow:hidden;cursor:grab}
 .geometry-plot.dragging{cursor:grabbing}
 .geometry-axis{stroke:#dbe4df;stroke-width:1}
@@ -298,12 +294,8 @@
 .geometry-notes h2{font-size:21px;font-weight:550;margin:0 0 12px;line-height:1.4}
 .geometry-notes p{font-size:16px;line-height:1.75;color:#506a5c;margin:10px 0}
 .geometry-notes .geometry-caveat{font-size:14px;color:#718778}
-.geometry-teaser{background:#edf5f0;border:1px solid #cbded2;border-radius:13px;padding:22px;margin-top:24px}
-.geometry-teaser h3{font-size:24px;font-weight:550;line-height:1.3;margin:0 0 12px}
-.geometry-teaser p{font-size:16px;line-height:1.65;color:#506a5c;margin:0 0 16px}
-.geometry-teaser .case-button{width:auto;margin:0}
 @media(max-width:760px){
- .geometry-intro{display:block}.geometry-back{margin-top:16px}.geometry-lead{font-size:17px}
+ .geometry-intro{display:block}.geometry-lead{font-size:17px}
  .geometry-universal{padding:20px;margin:23px 0}.geometry-universal h2{font-size:21px}
  .geometry-concepts{gap:7px}.geometry-concepts span{font-size:14px;padding:8px 10px}
  .geometry-facts{gap:7px}.geometry-facts span{font-size:13px;padding:7px 9px}
@@ -311,6 +303,5 @@
  .geometry-check{font-size:14px}.geometry-bottom{gap:14px}.geometry-color{font-size:13px}.geometry-gradient{width:72px}
  .geometry-selection{gap:8px}.geometry-selection output{flex-basis:100%}.geometry-help{font-size:13px}
  .geometry-notes{grid-template-columns:1fr;gap:14px}.geometry-notes h2{font-size:20px}
- .geometry-teaser{padding:20px}.geometry-teaser h3{font-size:22px}.geometry-teaser .case-button{width:100%}
  .topbar .brand-group{justify-content:flex-start;gap:7px}.topbar .brand{margin-right:auto}
 }
