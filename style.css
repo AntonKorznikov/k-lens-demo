@@ -317,3 +317,27 @@ body:has(.tour-dialog[open]){overflow:hidden}
  .tour-secondary{padding:10px 12px}
  .tour-error{margin:0 20px 20px}
 }
+
+/* Make the text interaction explicit without separating subword tokens. */
+.token-help{display:flex;align-items:flex-start;gap:12px;padding:17px 18px;margin:0 0 22px;background:#e8f4ec;border:1px solid #c5ddcd;border-radius:12px;color:#28573b}
+.token-help>svg{width:24px;height:24px;flex-shrink:0;margin-top:1px}
+.token-help strong{display:block;font-size:17px;font-weight:600;line-height:1.45}
+.token-help p{font-size:14px;line-height:1.65;color:#54735e;margin:6px 0 0}
+.token:hover{background:#dcece2;text-decoration:underline;text-decoration-color:#467c58;text-decoration-thickness:2px;text-underline-offset:4px}
+.token.selected:hover{color:#fff;text-decoration-color:#d0ebd9}
+.token.selected{text-decoration:underline;text-decoration-color:#d0ebd9;text-decoration-thickness:2px;text-underline-offset:4px}
+.readout-caption{font-size:15px;line-height:1.5;letter-spacing:0;font-weight:550;color:#55715f;margin-bottom:8px}
+.readout-top strong{font-size:18px;line-height:1.5;font-weight:600}
+.readout-meaning{font-size:14px;line-height:1.65;color:#5e7867;background:#f0f7f2;border:1px solid #d5e5da;border-radius:10px;padding:14px;margin:0 0 21px}
+.readout-meaning>strong{display:block;font-size:15px;line-height:1.55;color:#28573b;font-weight:550;margin-bottom:5px;overflow-wrap:anywhere}
+.readout .layer-hint{margin-bottom:15px}
+@media(max-width:760px){
+ .token-help{padding:15px 13px;gap:9px;margin-bottom:18px}
+ .token-help>svg{width:21px;height:21px}
+ .token-help strong{font-size:16px}
+ .token-help p{font-size:14px}
+ .readout-caption{font-size:14px}
+ .readout-top strong{font-size:17px}
+ .readout-meaning{padding:12px;font-size:13px;margin-bottom:16px}
+ .readout-meaning>strong{font-size:14px}
+}
