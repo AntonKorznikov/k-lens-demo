@@ -21,6 +21,20 @@ Long prompts start with a clearly labelled excerpt around the selected token; th
 Source benchmark: [WorkspaceBench](https://github.com/camila-blank/workspace-bench).
 Dataset provenance and selection rules are recorded in `manifest.json`.
 
+## Number geometry
+
+The `#geometry` section shows the measured 3D PCA of K-lens numeric prototypes for all integers −100…100 at block index 25 of the same Qwen checkpoint. The default is the K-lens geometry: independent WikiText whitening followed by unit normalization; color encodes the number. Multiples of 10, including zero, are ringed and labelled. The default orthographic camera makes the two approximately symmetric branches and their upper rim visible. Rotation, zoom, keyboard-accessible camera buttons and a numeric point selector keep the observation inspectable.
+
+The copy explains the broader method: the same procedure produces a vector representation for any tokenizable string, including a concept, phrase, name, number, or formula. The wings are an observation in a particular PCA projection, not a claim of exact symmetry or an intrinsic three-dimensional shape.
+
+The public JSON preserves the measured FP32 coordinates without rounding or axis rescaling. PCA was fit jointly to all 201 numbers; its first three components retain 57.9188% of variance. The positive prototypes came from the completed K100 bank. Negative prototypes used the unchanged extractor and 100 templates; five existing anchors had a minimum fresh-versus-bank cosine of 0.9999766 across all 63 non-final blocks. The data includes the source coordinate-file SHA256 and model revision. No live model or GPU is needed.
+
+To rebuild the small data asset from the research artifact:
+
+```sh
+python3 scripts/export-number-geometry.py /path/to/pca-coordinates.npz
+```
+
 ## Hosting
 
 This is a static website. No model server, API key, GPU, database, or ChatGPT login is required.
