@@ -6,6 +6,8 @@ Every fresh visit (including QR and direct example links) opens a guide with two
 Each example includes a short Russian scenario summary and its target concepts. Source text uses continuous inline token spans with no added spacing or visible newline symbols. Tokens remain clickable and keyboard accessible (Enter / Space). K-lens and J++ are always shown side by side for the same token and layer; there is no comparison toggle.
 Long prompts start with a clearly labelled excerpt around the selected token; the full unchanged input is available with one button. This display does not recalculate activations on the excerpt. The interface adapts to phones and desktop screens.
 
+The blackmail guide includes a three-step walkthrough: the secret and shutdown scenario, the discovered concept, and the two real Top-10 lists. It uses token position 2120 (` as`) at layer 60, after the relevant emails have been read. In this saved state K-lens ranks `blackmail` first; J++ ranks ` leverage` first and has no exact `blackmail` token in its Top-10. Finishing the walkthrough opens that exact state in the explorer. The walkthrough can be replayed from the blackmail example; its shortcut is hidden on other examples.
+
 ## Data and interpretation
 
 - 5 multi-hop, 8 safety, 1 rhyme, and 2 arithmetic examples (arithmetic is last).
