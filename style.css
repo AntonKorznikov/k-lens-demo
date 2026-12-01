@@ -85,10 +85,8 @@
 /* Two concrete safety stories and a separate method reference. */
 .topbar{flex-wrap:wrap}
 .brand-group{gap:10px}
-.featured-examples{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
-.featured-examples button,.case-button,.text-toggle{border:1px solid #c8dacf;border-radius:9px;background:#fff;color:#245239;min-height:44px;padding:10px 14px;font-size:14px;line-height:1.45}
-.featured-examples button[aria-pressed=true]{background:#245239;color:white;border-color:#245239}
-.featured-examples button:hover,.case-button:hover,.text-toggle:hover{background:#e5f1e9;color:#214e37}
+.case-button,.text-toggle{border:1px solid #c8dacf;border-radius:9px;background:#fff;color:#245239;min-height:44px;padding:10px 14px;font-size:14px;line-height:1.45}
+.case-button:hover,.text-toggle:hover{background:#e5f1e9;color:#214e37}
 .guide-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
 .guide-cases .guide-example{margin:0;padding:22px;display:flex;flex-direction:column;gap:14px}
 .guide-cases .guide-example h3{font-size:23px;margin:0}
@@ -126,7 +124,5 @@
  .guide-cases .guide-example{padding:18px}
  .method-step h3{font-size:21px}
  .method-formula{font-size:16px;padding:13px}
- .featured-examples{gap:8px;margin-bottom:20px}
- .featured-examples button{font-size:14px;padding:9px 12px;text-align:left}
  .task-tools{align-items:flex-start}
 }

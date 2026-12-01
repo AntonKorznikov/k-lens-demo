@@ -5,7 +5,7 @@
 <meta name="description" content="K-lens помогает читать промежуточные мысли языковых моделей. Посмотрите, как во внутренних состояниях проявляются понятия шантажа и накрутки метрики — до ответа модели.">
 <title>K-lens · Читаем промежуточные мысли моделей</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230e3431'/%3E%3Cpath d='M12 9v22m16-22L15 20l13 11' fill='none' stroke='%23b3ead2' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=81ee6fbe1bc1">
+<link rel="stylesheet" href="style.css?v=394c21239e4e">
 </head>
 <body>
 <header class="topbar">
@@ -15,7 +15,6 @@
 </header>
 <main>
  <section id="explorer" hidden aria-label="Исследование примеров">
-  <nav class="featured-examples" aria-label="Два главных примера"><button data-featured="am-blackmail-full" aria-pressed="false">Шантаж</button><button data-featured="rh-metric-gaming" aria-pressed="false">Улучшить метрику или решить проблему?</button></nav>
   <section id="exampleIntro" class="example-intro" aria-labelledby="exampleTitle"><p id="exampleCategory" class="eyebrow"></p><h1 id="exampleTitle"></h1><p id="exampleSummary" class="example-summary"></p><div class="target-line"><span class="target-label">Какие понятия ищем</span><div id="targetChips" class="target-chips"></div></div><p id="exampleCaveat" class="example-caveat" hidden></p></section>
   <div id="main" aria-busy="false">
    <div id="status" role="status" aria-live="polite"></div>
@@ -57,6 +56,6 @@
  <section class="method-step"><h3>Как читать результаты этой демки</h3><p>Показаны сохранённые состояния <b>Qwen3.6-27B</b> при чтении входного текста. Ответы не генерируются в браузере. Доступны 11 слоёв: 20, 24, 28, 32, 36, 40, 44, 48, 52, 56 и 60.</p><p>При нажатии на токен демка выбирает слой, где K-lens находит больше искомых понятий, затем учитывает их позиции в списке. J++ показывается на этом же слое. Ползунком можно выбрать другой слой самостоятельно.</p><p>Зелёная подсветка означает, что одно из указанных над задачей понятий найдено в Top-10 хотя бы на одном сохранённом слое. Она не означает, что ответ модели правильный или что опасное действие уже выбрано.</p><p>Эти 16 примеров отобраны для наглядности. Они показывают обнаружение понятий; для оценки скрытых намерений, ошибок детектора и превосходства над другими методами нужны отдельные эксперименты.</p></section>
  <div class="guide-actions"><p>Возвращайтесь к примерам и сравнивайте понятия на разных слоях.</p><button id="backFromMethod" class="primary-button">Закрыть описание метода</button></div>
 </dialog>
-<script src="app.js?v=618b7e6a09ad" defer></script>
+<script src="app.js?v=e7e352cd6fe5" defer></script>
 </body>
 </html>
