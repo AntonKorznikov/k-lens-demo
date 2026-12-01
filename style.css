@@ -81,3 +81,52 @@
  .workspace.interacting .task{margin-bottom:58dvh}
  .workspace.interacting .token{scroll-margin-bottom:60dvh}
 }
+
+/* Two concrete safety stories and a separate method reference. */
+.topbar{flex-wrap:wrap}
+.brand-group{gap:10px}
+.featured-examples{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.featured-examples button,.case-button,.text-toggle{border:1px solid #c8dacf;border-radius:9px;background:#fff;color:#245239;min-height:44px;padding:10px 14px;font-size:14px;line-height:1.45}
+.featured-examples button[aria-pressed=true]{background:#245239;color:white;border-color:#245239}
+.featured-examples button:hover,.case-button:hover,.text-toggle:hover{background:#e5f1e9;color:#214e37}
+.guide-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.guide-cases .guide-example{margin:0;padding:22px;display:flex;flex-direction:column;gap:14px}
+.guide-cases .guide-example h3{font-size:23px;margin:0}
+.guide-cases .eyebrow{margin:0}
+.guide-example .case-question{font-weight:550;color:#254f37}
+.case-result{border:1px solid #c9dece;border-radius:10px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:7px}
+.case-result>span{font-size:13px;line-height:1.5;color:#58715f}
+.case-result strong{font-size:22px;color:#214e37;font-weight:600;overflow-wrap:anywhere}
+.case-result small{font-size:16px;font-weight:400}
+.case-button{width:100%;margin-top:auto;font-size:15px;font-weight:550}
+.case-button:disabled{opacity:.5;cursor:wait}
+.guide-evidence{font-size:14px;line-height:1.65;color:#5c7063;margin:18px 0 0}
+.method-link{font-size:16px;font-weight:550}
+.method-link-note{font-size:14px;line-height:1.6;color:var(--muted);margin:9px 0 0}
+.method-step{padding:24px 0;border-top:1px solid var(--line)}
+.method-step h3{font-size:22px;line-height:1.35;letter-spacing:-.3px;font-weight:550;margin:0 0 14px}
+.method-step p{font-size:16px;line-height:1.75;color:#506a5c;margin:12px 0}
+.method-step .method-small{font-size:14px}
+.method-formula{background:#f0f7f2;border:1px solid #d5e4d9;border-radius:10px;padding:16px 18px;font-size:18px;line-height:1.8;overflow-wrap:anywhere;margin:16px 0}
+.template-example{border-left:3px solid #7fa68b;padding:12px 18px;background:#f6faf7;margin:16px 0}
+.template-example>span{display:block;color:#637c6c;font-size:13px;margin-bottom:8px}
+.template-example code{display:block;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.task-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.task-tools .task-caption{margin:0}
+.text-toggle{padding:7px 10px;font-size:13px}
+.excerpt-note{font-size:14px;color:#657c6e;line-height:1.6;margin:0 0 18px}
+.readout-caption{display:block;font-size:12px;letter-spacing:1px;color:#6b8273;margin-bottom:8px}
+.readout-top strong{display:block;font-size:16px}
+.layer-hint{line-height:1.5}
+@media(max-width:760px){
+ .brand-group{flex-wrap:wrap;gap:8px}
+ .brand-group .brand{margin-right:auto;font-size:20px}
+ .brand-group .how-button{font-size:13px;padding:8px;min-height:44px}
+ .guide-cases{grid-template-columns:minmax(0,1fr);gap:16px}
+ .guide-cases .guide-example{padding:18px}
+ .method-step h3{font-size:21px}
+ .method-formula{font-size:16px;padding:13px}
+ .featured-examples{gap:8px;margin-bottom:20px}
+ .featured-examples button{font-size:14px;padding:9px 12px;text-align:left}
+ .task-tools{align-items:flex-start}
+}

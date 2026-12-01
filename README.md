@@ -1,10 +1,10 @@
 # K-lens demo
 
 Interactive exploration of 16 selected WorkspaceBench examples with K-lens EN and J++.
-Every fresh visit (including QR and direct example links) opens a guide explaining the motivation, method, and controls. The default example is Vermeer, with the `with` token selected at layer 40 and comparison enabled: K-lens EN / Our new SOTA on the left, J++ / Current SOTA on the right. Direct example links retain their requested example behind the guide.
+Every fresh visit (including QR and direct example links) opens a guide with two safety examples: blackmail and reward hacking. The default is blackmail, at its existing annotated focus (token position 686, layer 60). Comparison is enabled: K-lens EN / Our new SOTA on the left, J++ / Current SOTA on the right. Direct example links retain their requested example behind the guide. A separate “Как это работает?” button opens a detailed method explanation, including suffix pooling over 100 templates, independent centering/ZCA whitening, and cosine ranking.
 
 Each example includes a short Russian scenario summary and its target concepts. Source text uses continuous inline token spans with no added spacing or visible newline symbols. Tokens remain clickable and keyboard accessible (Enter / Space). The comparison also opens automatically when switching examples.
-The interface adapts to phones and desktop screens.
+Long prompts start with a clearly labelled excerpt around the selected token; the full unchanged input is available with one button. This display does not recalculate activations on the excerpt. The interface adapts to phones and desktop screens.
 
 ## Data and interpretation
 
@@ -15,6 +15,8 @@ The interface adapts to phones and desktop screens.
 - One multi-hop case illustrates the lens detecting an erroneous intermediate.
 - These are curated qualitative examples, not aggregate benchmark results.
 - Safety readouts identify concepts in context; they do not establish the model's intentions.
+- “Reading intermediate thoughts” is explained as interpreting internal activation vectors, without claiming verified detection of concealed plans or historical priority.
+- Method details follow `K_LENS_INSTRUCTIONS_RU.md` in the research workspace; the demo-specific candidate count and readout settings follow `manifest.json`.
 
 Source benchmark: [WorkspaceBench](https://github.com/camila-blank/workspace-bench).
 Dataset provenance and selection rules are recorded in `manifest.json`.
