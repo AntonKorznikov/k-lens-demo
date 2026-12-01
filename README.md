@@ -1,7 +1,9 @@
 # K-lens demo
 
 Interactive exploration of 16 selected WorkspaceBench examples with K-lens EN and J++.
-The landing page introduces the idea, and an illustrated guide explains the method. Each example includes a short Russian scenario summary and its target concepts. Click a token to inspect its readout, change the saved layer, or enable a side-by-side comparison.
+Every fresh visit (including QR and direct example links) opens a guide explaining the motivation, method, and controls. The default example is Vermeer, with the `with` token selected at layer 40 and comparison enabled: K-lens EN / Our new SOTA on the left, J++ / Current SOTA on the right. Direct example links retain their requested example behind the guide.
+
+Each example includes a short Russian scenario summary and its target concepts. Source text uses continuous inline token spans with no added spacing or visible newline symbols. Tokens remain clickable and keyboard accessible (Enter / Space). The comparison also opens automatically when switching examples.
 The interface adapts to phones and desktop screens.
 
 ## Data and interpretation

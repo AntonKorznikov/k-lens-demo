@@ -5,38 +5,26 @@
 <meta name="description" content="Загляните внутрь языковой модели: 16 примеров с понятными объяснениями, прочтениями K-lens EN и сравнением с J++.">
 <title>K-lens · Что видно внутри модели</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230e3431'/%3E%3Cpath d='M12 9v22m16-22L15 20l13 11' fill='none' stroke='%23b3ead2' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=be60c89be0d8">
+<link rel="stylesheet" href="style.css?v=5afd2a570d65">
 </head>
 <body>
 <header class="topbar">
- <div class="brand-group"><a class="brand" href="#intro" aria-label="K-lens, вводная страница"><span class="brand-mark">K</span><span>K-lens</span></a><button id="howBtn" class="how-button" aria-haspopup="dialog">Как оно работает</button></div>
+ <div class="brand-group"><a class="brand" href="#intro" aria-label="K-lens, вводная страница"><span class="brand-mark">K</span><span>K-lens</span></a><button id="howBtn" class="how-button" aria-haspopup="dialog">Методичка</button></div>
  <div id="examplePicker" class="example-picker" hidden><label for="exampleSelect">Пример</label><select id="exampleSelect" aria-label="Выбрать пример"></select></div>
  <span class="model">Qwen <span>EN</span></span>
 </header>
 <main>
- <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
-  <div class="welcome-copy"><p class="eyebrow">ИНТЕРАКТИВНАЯ ДЕМОНСТРАЦИЯ</p><h1 id="welcomeTitle">Что видно внутри модели,<br class="desktop-break"> пока она думает над ответом?</h1><p class="welcome-lead">Обычно мы видим только готовый ответ. K-lens помогает рассмотреть внутренние состояния модели — через близкие к ним слова и понятия.</p></div>
-  <div class="welcome-diagram" aria-label="Пример: из описания учёного во внутреннем состоянии обнаруживается имя Майкла Фарадея">
-   <div class="diagram-card question-card"><span class="diagram-caption">В ЗАДАЧЕ — ТОЛЬКО ОПИСАНИЕ</span><p>«Ученик переплётчика,<br>открывший электромагнитную индукцию…»</p><span class="diagram-small">Имя учёного не названо</span></div>
-   <div class="diagram-connector" aria-hidden="true"><svg viewBox="0 0 56 24"><path d="M2 12h48m-8-7 8 7-8 7"/></svg></div>
-   <div class="diagram-card state-card"><span class="diagram-caption">ВНУТРИ МОДЕЛИ</span><div class="state-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Числовое представление</p><span class="diagram-small">K-lens сопоставляет его со словарём</span></div>
-   <div class="diagram-connector" aria-hidden="true"><svg viewBox="0 0 56 24"><path d="M2 12h48m-8-7 8 7-8 7"/></svg></div>
-   <div class="diagram-card concept-card"><span class="diagram-caption">В ПРОЧТЕНИИ K-LENS</span><div class="concept-result"><span>1</span>Michael Faraday</div><p>Неназванное промежуточное звено становится видимым</p></div>
-  </div>
-  <div class="welcome-bottom"><div><p class="welcome-instruction"><span class="mini-token">Нажмите на токен</span> — увидите найденные понятия. Двигайте ползунок, чтобы исследовать слои модели.</p><p class="welcome-scope"><span data-example-count>16</span> примеров: цепочки фактов, безопасность, рифма и арифметика.</p></div><button id="startBtn" class="primary-button" disabled>Открыть примеры</button></div>
-  <p class="welcome-note">Это сохранённые прочтения реальных состояний Qwen. Близкое понятие — подсказка для анализа, а не дословная мысль или доказательство намерений модели.</p>
- </section>
  <section id="explorer" hidden aria-label="Исследование примеров">
   <section id="exampleIntro" class="example-intro" aria-labelledby="exampleTitle"><p id="exampleCategory" class="eyebrow"></p><h1 id="exampleTitle"></h1><p id="exampleSummary" class="example-summary"></p><div class="target-line"><span class="target-label">Ищем внутри модели</span><div id="targetChips" class="target-chips"></div></div><p id="exampleCaveat" class="example-caveat" hidden></p></section>
   <div id="main" aria-busy="false">
    <div id="status" role="status" aria-live="polite"></div>
    <div id="workspace" class="workspace">
-    <section class="task" aria-label="Исходный текст задачи"><div class="task-caption">ИСХОДНЫЙ ТЕКСТ · НАЖМИТЕ НА ЛЮБОЙ ТОКЕН</div><div id="tokens" class="tokens" aria-label="Токены задачи. Нажмите на токен, чтобы увидеть прочтение."></div><p class="legend" title="Хотя бы одна целевая сущность обнаружена в top-10 K-lens на одном из сохранённых слоёв: 20, 24, …, 60. Цвет не меняется при ручном выборе слоя."><span class="legend-swatch"></span>Зелёный — хотя бы одна из целей найдена на одном из слоёв.</p></section>
+    <section class="task" aria-label="Исходный текст задачи"><div class="task-caption">ТЕКСТ ЗАДАЧИ · НАЖМИТЕ НА СЛОВО ИЛИ ЕГО ЧАСТЬ</div><div id="tokens" class="tokens" aria-label="Текст задачи. Нажмите на слово или его часть, чтобы исследовать внутреннее состояние."></div><p class="legend" title="Хотя бы одна целевая сущность обнаружена в top-10 K-lens на одном из сохранённых слоёв: 20, 24, …, 60. Цвет не меняется при ручном выборе слоя."><span class="legend-swatch"></span>Зелёный — хотя бы одна из целей найдена на одном из слоёв.</p></section>
     <aside id="readout" class="readout" aria-label="Прочтение выбранного токена" hidden>
      <div class="readout-top"><strong id="selectedToken"></strong><button id="closeReadout" class="close" aria-label="Закрыть прочтение" title="Закрыть">×</button></div>
      <div class="controls"><label id="layerLabel" for="layerSlider">Слой <b id="layerValue"></b></label><button id="compareBtn" class="compare" aria-pressed="false">Сравнить с J++</button></div>
      <input id="layerSlider" class="layer-slider" type="range" min="0" max="10" step="1" value="10" aria-label="Слой модели">
-     <div class="layer-hint"><span id="selectionMode"></span><span id="layerExtent">20–60</span></div><div id="columns" class="columns"></div><p id="contextNote" class="context-note" hidden></p>
+     <div class="layer-hint"><span id="selectionMode"></span><span id="layerExtent">20–60</span></div><div id="columns" class="columns"></div><p id="comparisonNote" class="comparison-note">Один токен, один слой, два метода. Показаны 10 ближайших понятий каждого метода.</p><p id="contextNote" class="context-note" hidden></p>
     </aside>
    </div>
   </div>
@@ -44,16 +32,19 @@
  <footer><span data-example-count>16</span> примеров · <a href="https://github.com/camila-blank/workspace-bench" target="_blank" rel="noopener">WorkspaceBench</a> · K-lens EN · сохранённые прочтения</footer>
 </main>
 <dialog id="howDialog" class="how-dialog" aria-labelledby="howTitle">
- <div class="how-heading"><div><p class="eyebrow">ИДЕЯ ЗА МИНУТУ</p><h2 id="howTitle">Линза для скрытых состояний</h2></div><button id="closeHow" class="close" aria-label="Закрыть объяснение">×</button></div>
- <p class="how-lead">Модель обрабатывает текст небольшими кусочками — <b>токенами</b>. На каждом слое у каждого токена есть числовой вектор. Мы ищем, на какие понятия из нашего словаря он похож.</p>
+ <div class="how-heading"><div><p class="eyebrow">МЕТОДИЧКА · ИДЕЯ ЗА МИНУТУ</p><h2 id="howTitle" tabindex="-1" autofocus>Что происходит внутри модели<br class="desktop-break"> до её ответа?</h2></div><button id="closeHow" class="close" aria-label="Закрыть методичку">×</button></div>
+ <p class="how-lead">Готовый ответ не показывает, какие промежуточные понятия использовала модель. <b>K-lens помогает их обнаружить:</b> мы переводим числовые состояния модели в читаемый список слов, имён и идей.</p>
+ <section class="guide-motivation" aria-labelledby="whyTitle"><h3 id="whyTitle">Зачем заглядывать внутрь?</h3><p>Чтобы проследить цепочку фактов, заметить ошибочное промежуточное звено или проверить, распознаёт ли модель опасную ситуацию. Здесь можно увидеть, <b>где и на каком слое появляется нужное понятие</b>, даже если его нет в тексте задачи.</p></section>
+ <section class="guide-example" aria-labelledby="guideExampleTitle"><p class="eyebrow">НАЧНЁМ С ВЕРМЕЕРА</p><h3 id="guideExampleTitle">Картина. Художник. Город.</h3><p>В каком городе жил автор «Девушки с жемчужной серёжкой» и «Молочницы»? Чтобы ответить <b>«Делфт»</b>, модель должна связать картины с <b>Вермеером</b> — хотя его имя в задаче не названо.</p><div class="concept-chain" aria-label="Картины, затем скрытое понятие Вермеер, затем ответ Делфт"><span>Описание картин<small>входной текст</small></span><span class="chain-focus">Johannes Vermeer<small>ищем внутри модели</small></span><span>Делфт<small>ответ на задачу</small></span></div><p class="guide-result">В стартовом примере на токене <b>with</b>, слой <b>40</b>, K-lens ставит <b>Vermeer</b> на первое место. Рядом уже включено прочтение J++ для того же состояния.</p></section>
  <div class="how-steps">
-  <section class="how-step"><span class="step-number">1</span><h3>Готовим словарь понятий</h3><div class="dictionary-picture" aria-hidden="true"><div><span>Faraday</span><i class="mini-vector v1"></i></div><div><span>blackmail</span><i class="mini-vector v2"></i></div><div><span>34</span><i class="mini-vector v3"></i></div></div><p>Помещаем каждое слово или фразу в разные контексты и собираем её представление в той же модели. Так получаем вектор понятия для каждого слоя.</p></section>
-  <section class="how-step"><span class="step-number">2</span><h3>Смотрим на выбранный токен</h3><div class="layers-picture" aria-hidden="true"><div class="layer-slab">Слой 60</div><div class="layer-slab active">Слой 40 <span>вектор токена</span></div><div class="layer-slab">Слой 20</div><span class="picture-token">induction</span></div><p>Модель читает задачу. На выбранном слое берём внутреннее состояние токена — до появления готового ответа.</p></section>
-  <section class="how-step"><span class="step-number">3</span><h3>Находим близкие понятия</h3><svg class="neighbors-picture" viewBox="0 0 260 128" role="img" aria-label="Вектор токена сравнивается с векторами понятий; ближайшие образуют список прочтения"><path d="M58 88 122 42M58 88 148 79M58 88 184 108" stroke="#9dbca9" stroke-width="1.5" stroke-dasharray="4 5"/><g fill="#d5e4db"><circle cx="29" cy="30" r="4"/><circle cx="87" cy="16" r="4"/><circle cx="222" cy="34" r="4"/><circle cx="225" cy="102" r="4"/><circle cx="99" cy="115" r="4"/></g><circle cx="58" cy="88" r="9" fill="#193e30"/><circle cx="122" cy="42" r="7" fill="#7bab8a"/><circle cx="148" cy="79" r="6" fill="#9dbca9"/><circle cx="184" cy="108" r="5" fill="#b7d0bf"/><text x="136" y="45">Faraday</text><text x="19" y="110">токен</text><text x="160" y="82">…</text><text x="196" y="112">…</text></svg><p>Сравниваем векторы и показываем 10 наиболее близких понятий. Это прочтение K-lens. Порядок в списке — близость, а не вероятность ответа.</p></section>
+  <section class="how-step"><span class="step-number">1</span><h3>Читаем задачу</h3><p>Модель разбивает текст на <b>токены</b> — слова или части слов. На каждом слое у токена есть числовое представление, которое зависит от уже прочитанного текста.</p></section>
+  <section class="how-step"><span class="step-number">2</span><h3>Прикладываем линзу</h3><p>K-lens сравнивает это представление со словарём понятий, собранным в той же модели. Так вместо длинного вектора чисел мы получаем <b>10 ближайших понятий</b>.</p></section>
+  <section class="how-step"><span class="step-number">3</span><h3>Сравниваем методы</h3><p>Слева — <b>K-lens · Our new SOTA</b>, справа — <b>J++ · Current SOTA</b>. Оба читают один токен на одном слое. Смотрите, появляется ли нужное имя и на какой позиции.</p></section>
  </div>
- <div class="how-reading"><h3>Как исследовать демку</h3><p><span class="legend-swatch"></span> <b>Зелёный токен:</b> одна из указанных над задачей целей попала в top-10 хотя бы на одном сохранённом слое.</p><p><b>Клик:</b> открывает лучший сохранённый слой по этим целям. Ползунок позволяет выбрать другой. <b>«Сравнить с J++»:</b> показывает второй метод на том же токене и слое.</p></div>
+ <div class="how-reading"><h3>Что попробовать</h3><p><b>Нажмите на текст задачи:</b> откроется прочтение выбранного токена. Это может быть слово целиком или его часть.</p><p><b>Подвигайте ползунок слоя:</b> проследите, как меняются понятия. Сравнение с J++ включено сразу; его можно скрыть.</p><p><span class="legend-swatch"></span> <b>Зелёный:</b> целевое понятие найдено в top-10 K-lens хотя бы на одном сохранённом слое. Клик выбирает лучший слой по известным целям задачи.</p><p><b>Выберите другую задачу сверху:</b> здесь <span data-example-count>16</span> примеров — цепочки фактов, безопасность, рифма и арифметика.</p></div>
  <details class="how-details"><summary>Чуть подробнее о методе и ограничениях</summary><p>Здесь используется Qwen3.6-27B и английский словарь K-lens. Для понятия усредняются представления из 100 контекстов. Состояния центрируются и проходят whitening — преобразование, выравнивающее масштаб направлений. Затем сравниваем их по косинусной близости.</p><p>Показаны 11 сохранённых слоёв: 20, 24, …, 60. Лучший слой выбирается по известным целям задачи, поэтому это удобный способ исследовать пример, а не независимая оценка качества. Примеры отобраны для демонстрации; это не средние результаты бенчмарка.</p><p>Прочтение отражает близость представлений. Например, <em>blackmail</em> может указывать на распознавание ситуации шантажа; само по себе это не доказывает, что модель решила шантажировать. J++ использует собственное исходное преобразование, без whitening K-lens.</p></details>
+ <div class="guide-actions"><p>Начните с готового сравнения, затем исследуйте другие токены и слои.</p><button id="startBtn" class="primary-button" disabled>Загружаем пример…</button></div>
 </dialog>
-<script src="app.js?v=7e8b337d555d" defer></script>
+<script src="app.js?v=01d89d7779d9" defer></script>
 </body>
 </html>
