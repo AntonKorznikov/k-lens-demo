@@ -1,9 +1,9 @@
 'use strict';
 (() => {
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const categories={safety:'Безопасность ИИ',reasoning:'Рассуждения и факты',language:'Рифма',math:'Числа'};
+const categories={safety:'Безопасность ИИ',reasoning:'Рассуждения и факты',language:'Рифма',math:'Числа',geometry:'Геометрия понятий'};
 const START_EXAMPLE='am-blackmail-full';
-const GEOMETRY_EXAMPLE='number-geometry';
+const GEOMETRY_EXAMPLE='concept-geometry';
 let manifest,current,index=0,pos=null,layer=60,automatic=false,request=0,fullText=false;
 let cellMap=new Map(),tokenInfo=new Map(),labelHits=[];const cache=new Map(),pendingExamples=new Map();
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -60,7 +60,7 @@ $('layerSlider').addEventListener('input',e=>{if(!current||pos===null)return;lay
 $('exampleSelect').addEventListener('change',e=>selectExample(+e.target.value));
 function openGuide(){if(!$('howDialog').open){$('howDialog').showModal();$('howDialog').scrollTop=0;}}
 function showGeometry(i,updateHash=false){++request;index=i;current=null;pos=null;automatic=false;$('explorer').hidden=true;$('examplePicker').hidden=false;$('exampleSelect').value=String(i);$('numberGeometry').hidden=false;$('startBtn').disabled=false;$('startBtn').textContent='Открыть выбранный пример';if(updateHash)history.pushState(null,'','#example='+encodeURIComponent(manifest.examples[i].id));window.scrollTo({top:0});return window.KL_NUMBER_GEOMETRY.show();}
-function followRoute(){if(!manifest)return;const hash=location.hash.slice(1);let id=START_EXAMPLE;try{if(hash==='geometry')id=GEOMETRY_EXAMPLE;else if(hash&&hash!=='intro')id=hash.startsWith('example=')?decodeURIComponent(hash.slice(8)):(manifest.legacy_example_ids||[])[Number(hash)-1];}catch{ /* Invalid links fall back to the opening example. */ }let i=manifest.examples.findIndex(e=>e.id===id);if(i<0)i=Math.max(0,manifest.examples.findIndex(e=>e.id===START_EXAMPLE));if(hash==='intro')openGuide();return selectExample(i,false);}
+function followRoute(){if(!manifest)return;const hash=location.hash.slice(1);let id=START_EXAMPLE;try{if(hash==='geometry')id=GEOMETRY_EXAMPLE;else if(hash&&hash!=='intro')id=hash.startsWith('example=')?decodeURIComponent(hash.slice(8)):(manifest.legacy_example_ids||[])[Number(hash)-1];}catch{ /* Invalid links fall back to the opening example. */ }if(id==='number-geometry')id=GEOMETRY_EXAMPLE;let i=manifest.examples.findIndex(e=>e.id===id);if(i<0)i=Math.max(0,manifest.examples.findIndex(e=>e.id===START_EXAMPLE));if(hash==='intro')openGuide();return selectExample(i,false);}
 window.addEventListener('hashchange',followRoute);
 $('startBtn').onclick=()=>$('howDialog').close();
 $('guideBtn').onclick=openGuide;

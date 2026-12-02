@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "model": "Qwen3.6-27B",
+  "year_data": "data/year-geometry-layer-25-6e12e1a536e1.json",
+  "year_source_sha256": "77a358b5c70e769b3e853f0ba2a847f5b5632c4569a18fbc7a23d712d9db987a",
+  "images": [
+    {
+      "id": "weekdays",
+      "image": "assets/geometry/weekdays-e4a84a5dbcee.png",
+      "layer": 55,
+      "geometry": "whitened",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "months",
+      "image": "assets/geometry/months-3dbab0606c74.png",
+      "layer": 59,
+      "geometry": "raw",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "hours",
+      "image": "assets/geometry/hours-df24c58dbded.png",
+      "layer": 57,
+      "geometry": "whitened_unit",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "months_context",
+      "image": "assets/geometry/months_context-e857570c0735.png",
+      "layer": 59,
+      "geometry": "raw",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "weekdays_context",
+      "image": "assets/geometry/weekdays_context-3407811f6963.png",
+      "layer": 61,
+      "geometry": "raw",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "seasons",
+      "image": "assets/geometry/seasons-f56a5b0071a6.png",
+      "layer": 59,
+      "geometry": "raw",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "directions",
+      "image": "assets/geometry/directions-65dad62cf44d.png",
+      "layer": 59,
+      "geometry": "whitened",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "zodiac",
+      "image": "assets/geometry/zodiac-b9e7996e2a85.png",
+      "layer": 1,
+      "geometry": "whitened_unit",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "solfege",
+      "image": "assets/geometry/solfege-9f72992e0c96.png",
+      "layer": 24,
+      "geometry": "whitened",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "rainbow",
+      "image": "assets/geometry/rainbow-6eb89f81a6a5.png",
+      "layer": 57,
+      "geometry": "whitened_unit",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "major_fifths",
+      "image": "assets/geometry/major_fifths-48976e065f12.png",
+      "layer": 1,
+      "geometry": "whitened",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    },
+    {
+      "id": "minor_fifths",
+      "image": "assets/geometry/minor_fifths-ef6012e63b08.png",
+      "layer": 0,
+      "geometry": "whitened",
+      "coordinate_source_sha256": "d380a029be3880e3be5c0c816a037855498d362bdf4bc9d5582a612ca8f9f5d6"
+    }
+  ],
+  "scope": "Static first two PCs; best layers and processing selected by predeclared order score across63layers3geometries. UMAP, tSNE and Isomap are not included in the public demo."
+}

@@ -217,15 +217,15 @@
       ]
     },
     {
-      "id": "number-geometry",
-      "title": "Геометрия чисел: крылья в 3D",
-      "category": "math",
+      "id": "concept-geometry",
+      "title": "Геометрия понятий",
+      "category": "geometry",
       "family": "number_geometry",
       "kind": "geometry",
       "file": "data/number-geometry-layer-25-78f4231ba2f5.json",
       "bytes": 17674,
       "sha256": "78f4231ba2f5c0010e238ea3457ad9f052f7a111a35ad9b289ca0cbad3a5b311",
-      "overview": "Числа от −100 до 100 в пространстве K-lens на слое 25. Вращайте 3D-проекцию и посмотрите, где располагаются числа, кратные 10.",
+      "overview": "Числа и годы в 3D, дни недели, месяцы и другие понятия в 2D. Векторы K-lens показывают связи между понятиями.",
       "target_captions": [
         "числа от −100 до 100",
         "кратные 10"
